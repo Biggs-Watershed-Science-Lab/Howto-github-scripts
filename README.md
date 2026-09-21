@@ -76,7 +76,7 @@ The repository name becomes part of its URL. For example, a repository named `my
 ```text
 https://github.com/Biggs-Watershed-Science-Lab/mynewrepo.git
 ```
-## 3.  Connect the git on your computer with the online github repository
+## 3.  Connect the local git repository (on your C drive) to online GitHub.
 ### Option A: Connect using command-line Git
 
 Open Git Bash and navigate to the project:
