@@ -214,7 +214,7 @@ If the repository is private, each student must:
 For this example, we will use:
 
 ```text
-https://github.com/Biggs-Watershed-Science-Lab/Tijuana_estuary_Q_outlet_2026_03
+https://github.com/Biggs-Watershed-Science-Lab/Tijuana_estuary_Q_outlet
 ```
 
 ## 2. Clone the repository
@@ -229,7 +229,7 @@ In RStudio:
 4. Enter the repository URL:
 
 ```text
-https://github.com/Biggs-Watershed-Science-Lab/Tijuana_estuary_Q_outlet_2026_03.git
+https://github.com/Biggs-Watershed-Science-Lab/Tijuana_estuary_Q_outlet.git
 ```
 
 5. Choose a **parent directory** on your computer.
@@ -260,7 +260,7 @@ cd C:/Users/StudentName/Documents/GitHub
 Then clone the repository:
 
 ```bash
-git clone https://github.com/Biggs-Watershed-Science-Lab/Tijuana_estuary_Q_outlet_2026_03.git
+git clone https://github.com/Biggs-Watershed-Science-Lab/Tijuana_estuary_Q_outlet.git
 ```
 
 Git automatically:
@@ -311,8 +311,8 @@ git remote -v
 You should see something similar to:
 
 ```text
-origin  https://github.com/Biggs-Watershed-Science-Lab/Tijuana_estuary_Q_outlet_2026_03.git (fetch)
-origin  https://github.com/Biggs-Watershed-Science-Lab/Tijuana_estuary_Q_outlet_2026_03.git (push)
+origin  https://github.com/Biggs-Watershed-Science-Lab/Tijuana_estuary_Q_outlet.git (fetch)
+origin  https://github.com/Biggs-Watershed-Science-Lab/Tijuana_estuary_Q_outlet.git (push)
 ```
 
 You do **not** need to run `git remote add origin`. Cloning configures this automatically.
