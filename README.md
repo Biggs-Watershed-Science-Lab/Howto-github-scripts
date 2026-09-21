@@ -2,6 +2,7 @@
 
 This README provides instructions on setting up new repositories, creating reproducible R in a repository, and cloning an existing repository.
 Which instructions you use depend on what you are doing.
+  
   If you are creating a new repository on your C drive, and there is an empty repo on github under an organization (e.g. ) the `Biggs-Watershed-Science-Lab` organization, then go to "CREATE A NEW GITHUB REPOSITORY", and Skip step 2.
 
   If there is already a repo on github and you'd like to clone it, skip to "CLONE AN EXISTING REPOSITORY".
