@@ -1,8 +1,15 @@
 # Howto-github-scripts
 
+The directions you should use below depends on what you are doing.
+  If you are creating a new repository on your C drive, and there is an empty repo on github under an organization (e.g. ) the `Biggs-Watershed-Science-Lab` organization, then go to "CREATE A NEW GITHUB REPOSITORY", and Skip step 2.
+
+  If there is already a repo on github and you'd like to clone it, skip to "CLONE AN EXISTING REPOSITORY".
+
+  If you are creating an R project in a github repository on your C drive, then go to "CREATE A REPLICABLE R PROJECT".
+
 # CREATE A NEW GITHUB REPOSITORY
 
-### Create the project folder
+## 1. Create the project folder on yor C drive
 
 Create a new folder on your local `C:` drive. For example:
 
@@ -42,7 +49,7 @@ renv/python/
 *.toc
 ```
 
-### Create the repository on GitHub
+## 2. Create the repository on GitHub
 
 So far, the files are still on your C drive; nothing has been pushed to github online yet.
 So, create a new repository in your own GitHub account, or, if the repo will reside in the `Biggs-Watershed-Science-Lab` organization, ask TBiggs to create one.
@@ -52,7 +59,7 @@ For existing empty repos, you can skip to Option A or B below.
 
 If you already created the project files on your local `C:` drive, create the new GitHub repository as an **empty repository**.
 
-When creating the repository on GitHub:
+When creating a repository on GitHub in your student account (for projects **not** on Biggs-Watershed-Science-Lab or another organization):
 
 - **Do not** select **Add a README file**.
 - For **Add `.gitignore`**, select **None**. You already created a `.gitignore` file in your local project, and this will be pushed to the github repo.
@@ -67,7 +74,7 @@ The repository name becomes part of its URL. For example, a repository named `my
 ```text
 https://github.com/Biggs-Watershed-Science-Lab/mynewrepo.git
 ```
-
+## 3.  Connect the git on your computer with the online github repository
 ### Option A: Connect using command-line Git
 
 Open Git Bash and navigate to the project:
