@@ -1,8 +1,6 @@
 # Howto-github-scripts
 
-# GitHub and Reproducible R Projects
-
-## 1. Create a new GitHub repository
+# CREATE A NEW GITHUB REPOSITORY
 
 ### Create the project folder
 
@@ -46,14 +44,25 @@ renv/python/
 
 ### Create the repository on GitHub
 
-Create a new repository in your own GitHub account, or ask TBiggs to
-create one in the Biggs Watershed Science Lab organization.
+So far, the files are still on your C drive; nothing has been pushed to github online yet.
+So, create a new repository in your own GitHub account, or, if the repo will reside in the `Biggs-Watershed-Science-Lab` organization, ask TBiggs to create one.
 
-If you already have files in your local project, **create an empty
-GitHub repository**. Do not initialize it with a README, `.gitignore`,
-or license.
+**For theses**, you should already have a repo in the `Biggs-Watershed-Science-Lab` organization.
+For existing empty repos, you can skip to Option A or B below.
 
-GitHub will give the repository a URL such as:
+If you already created the project files on your local `C:` drive, create the new GitHub repository as an **empty repository**.
+
+When creating the repository on GitHub:
+
+- **Do not** select **Add a README file**.
+- For **Add `.gitignore`**, select **None**. You already created a `.gitignore` file in your local project, and this will be pushed to the github repo.
+- For **Choose a license**, select **None** for now.
+
+This avoids GitHub creating files that are different from the files already in your local project. You will upload your existing local files, including your `.gitignore`, to GitHub in the steps below.
+
+**Choose a name for the new GitHub repository.** (note that for repos on the Biggs-Watershed-Science -Lab organization, the repo name will be given by Tbiggs for consistency across project).  
+
+The repository name becomes part of its URL. For example, a repository named `mynewrepo` in the `Biggs-Watershed-Science-Lab` organization will have the Git URL:
 
 ```text
 https://github.com/Biggs-Watershed-Science-Lab/mynewrepo.git
@@ -276,7 +285,7 @@ Therefore, **do not run `git init` or `git remote add origin` when cloning an ex
 Then enter the newly created directory:
 
 ```bash
-cd Tijuana_estuary_Q_outlet_2026_03
+cd Tijuana_estuary_Q_outlet
 ```
 
 If the repository contains an `.Rproj` file, open that file in RStudio.
