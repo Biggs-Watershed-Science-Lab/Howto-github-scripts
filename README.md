@@ -1,18 +1,32 @@
 # Howto-github-scripts
 
-CREATE A NEW GITHUB REPO:
-1.  Create new folder on your C: drive that will contain the repo on your C drive.
-    I'll call that new folder "mynewrepo".
-2.  Create directory structure within the new folder
-   --data
-     --raw
-     --processed
-   --R
-   --output
-3.  Create a .gitignore file in the new directory.  You can use Notepad to create this file. Save as ".gitignore" so it doesn't have a .txt file extension.  
+# GitHub and Reproducible R Projects
 
-gitignore contents (copy and paste this into the .gitignore file in Notepad):
-    
+## 1. Create a new GitHub repository
+
+### Create the project folder
+
+Create a new folder on your local `C:` drive. For example:
+
+```text
+C:/Users/tbiggs/Research/mynewrepo
+```
+
+Create the directory structure needed for your project, such as:
+
+```text
+mynewrepo/
+├── data/
+│   ├── raw/
+│   └── processed/
+├── R/
+├── output/
+└── README.md
+```
+
+Create a `.gitignore` file in the root directory:
+
+```text
 .Rproj.user/
 .Rhistory
 .RData
@@ -28,145 +42,329 @@ renv/python/
 *.log
 *.out
 *.toc
+```
 
-4.  Create a github repository, which will link to the new repo you just created on your C drive.
-  Do this either within github, linked to your own account, or ask TBiggs to create one on https://github.com/Biggs-Watershed-Science-Lab.
-  This new github repo will have a url associated with it (e.g. https://github.com/Biggs-Watershed-Science-Lab/mynewrepo.git)
+### Create the repository on GitHub
 
-From here, you can either:  Use command-line git in a bash shell; implement git within Rstudio; or use Desktop Github.  Below I'll show the first two options.
+Create a new repository in your own GitHub account, or ask TBiggs to
+create one in the Biggs Watershed Science Lab organization.
 
-Option 1:  Command-line git (my preferred option, since this will work outside of Rstudio also)
-Open "Git bash" (search for it in the lower left search bar in windows)
-Change directory to the new repo on your C drive:
+If you already have files in your local project, **create an empty
+GitHub repository**. Do not initialize it with a README, `.gitignore`,
+or license.
 
+GitHub will give the repository a URL such as:
+
+```text
+https://github.com/Biggs-Watershed-Science-Lab/mynewrepo.git
+```
+
+### Option A: Connect using command-line Git
+
+Open Git Bash and navigate to the project:
+
+```bash
 cd C:/Users/tbiggs/Research/mynewrepo
+```
+
+Initialize Git and make the first commit:
+
+```bash
 git init
 git add .
-git commit -m "Initial commit with folders and gitignore file"
+git commit -m "Initial commit"
 git branch -M main
+```
+
+Connect the local repository to GitHub:
+
+```bash
 git remote add origin https://github.com/Biggs-Watershed-Science-Lab/mynewrepo.git
+```
+
+Push the project to GitHub:
+
+```bash
 git push -u origin main
+```
 
-Option 2:  Link to github in Rstudio
-In Rstudio, Open the Git panel (upper right corner) and review the listed files.
-Put a green check mark next to all files and folder for this first commit.
-    Select "Commit" in the GUI.
-Link the Rproject to the new repository:
-     Chose the "Terminal" panel (upper left in Rstudio--this is just a bash shell within Rstudio).
-     Type:
-     
-     git remote add origin https://github.com/Biggs-Watershed-Science-Lab/mynewrepo.git
+The `-u` establishes `origin/main` as the upstream branch. After this
+first push, you can normally use simply:
 
-Rename the local branch to main:
-   git branch -M main
-If there's already a README file on GitHub, you should pull it and compare with the current README file in the directory.
-    git pull origin main --allow-unrelated-histories
-
-A commit text file will appear; type some comment text ("my first git commit!), hit Esc, then :wq
-
-Upload the project (push it to GitHub).  In Terminal or Git Bash shell, type:
-      git push -u origin main
-____________________________________________________________________
-
-For later commits and changes:
-   After making a change that you want to keep:
-       In Rstudio Git panel, select the changed files.
-       Click Commit with a message.
-       Click Push
-   
-   Can also do this in the Terminal or Git Bash window:
-     git add .
-     git commit -m "Describe changes here"
-     git push
-
-   or
-     git push --set-upstream origin master
-
-
+```bash
+git push
+```
 ___________________________________________________________________________
-CREATE A REPLICABLE R PROJECT.
-In your new folder (here, C:/Users/tbiggs/mynewrepo, change to your own directory).
-1.  In Rstudio, create a new .Rproj file  (File > New > R project).
-From now on, open the project using the .Rproj file rather than opening 
-individual R scripts directly.  The folders will appear in Rstudio lower left panel.
-2.  Create an renv.lock file:
-    In Rstudio console:
-      install.packages("renv")
-    Then, in the R command window, initialize renv:
 
+# CREATE A REPLICABLE R PROJECT
+
+These steps make an R project portable and reproducible so that another person can clone the project onto another computer and reproduce the analysis.
+
+In the examples below, the project is located at:
+
+```text
+C:/Users/tbiggs/mynewrepo
+```
+
+Change this to the location and name of your own project.
+
+## 1. Create an RStudio Project
+
+In RStudio, select:
+
+**File > New Project > Existing Directory**
+
+and select your project folder.
+
+This creates an `.Rproj` file in the project directory.
+
+From now on, open the project using the `.Rproj` file rather than opening individual R scripts directly. This establishes the project folder as the root directory for your R project.
+
+## 2. Use relative file paths
+
+**Do not use absolute paths in your R scripts.**
+
+For example, do not use:
+
+```r
+dat <- read.csv("C:/Users/tbiggs/mynewrepo/data/raw/rainfall.csv")
+```
+
+That code will only work if the project is stored in exactly that location. It will fail when another person clones the repository onto another computer.
+
+Instead, use paths relative to the project root:
+
+```r
+dat <- read.csv("data/raw/rainfall.csv")
+```
+
+This works regardless of where the repository is located because RStudio treats the directory containing the `.Rproj` file as the project root.
+
+For the same reason, **do not use `setwd()` in project scripts.**
+
+A project might therefore contain:
+
+```text
+mynewrepo/
+├── mynewrepo.Rproj
+├── README.md
+├── data/
+│   ├── raw/
+│   └── processed/
+├── R/
+├── output/
+└── renv.lock
+```
+
+A script can access these files using paths such as:
+
+```r
+read.csv("data/raw/mydata.csv")
+source("R/myfunctions.R")
+```
+
+These paths will continue to work when the repository is cloned onto another computer.
+
+## 3. Create a reproducible R environment with `renv`
+
+`renv` records the versions of R packages used by the project. This allows another person to recreate the package environment later.
+
+In the RStudio Console, install `renv` if necessary:
+
+```r
+install.packages("renv")
+```
+
+Then initialize `renv`:
+
+```r
 renv::init()
+```
 
-This creates an renv.lock file that records the R packages and package versions used by the project.
+This creates an `renv.lock` file that records the R packages and package versions used by the project.
+
 As you install or remove packages during the project, periodically update the lockfile:
 
+```r
 renv::snapshot()
+```
+
+**Commit `renv.lock` to GitHub.**
 
 Someone cloning the project onto another computer can recreate the package environment with:
 
+```r
 renv::restore()
+```
 
-Commit renv.lock to GitHub.
-   
-__________________________________________________________________________
-CLONE AN EXISTING REPO:
-To clone an existing GitHub project to work on it:
+---
 
-1. Obtain GitHub access
+# CLONE AN EXISTING REPOSITORY
 
-Because the repository is private, each student must:
+To work on an existing GitHub project, **clone** the repository rather than manually creating a new Git repository.
 
-Have a GitHub account.
-Be added to the repository or an appropriate organization team.
-Accept the GitHub invitation.
+## 1. Obtain GitHub access
 
-Repository:
-For this examlple I'll use an existing repository:
+If the repository is private, each student must:
+
+1. Have a GitHub account.
+2. Be added to the repository or an appropriate organization team.
+3. Accept the GitHub invitation.
+
+For this example, we will use:
+
+```text
 https://github.com/Biggs-Watershed-Science-Lab/Tijuana_estuary_Q_outlet_2026_03
+```
 
-Option 1: Clone through RStudio
+## 2. Clone the repository
+
+### Option 1: Clone through RStudio
+
 In RStudio:
-1  Select File → New Project.
-2  Select Version Control.
-3  Select Git.
-4  Enter this repository URL:  https://github.com/Biggs-Watershed-Science-Lab/Tijuana_estuary_Q_outlet
-5  Choose a parent directory on the computer.
-6  Click Create Project.
 
-Students should clone into a normal local directory, such as:
+1. Select **File > New Project**.
+2. Select **Version Control**.
+3. Select **Git**.
+4. Enter the repository URL:
 
+```text
+https://github.com/Biggs-Watershed-Science-Lab/Tijuana_estuary_Q_outlet_2026_03.git
+```
+
+5. Choose a **parent directory** on your computer.
+6. Click **Create Project**.
+
+For example, you might select:
+
+```text
 C:/Users/StudentName/Documents/GitHub/
+```
 
-I would avoid putting the working repository inside Google Drive, OneDrive, or another synchronized folder because Git and cloud synchronization can interfere with each other.
+RStudio/Git will create the repository directory inside this location.
 
-Option 2: Clone using command line git
-     1.  Create a folder to contain the project.
-     3.  Open a bash terminal, either in Rstudio or Git Bash.
-     4.  In the bash terminal:
-	git init
-	git remote add origin https://github.com/Biggs-Watershed-Science-Lab/Tijuana_estuary_Q_outlet.git
-	git fetch origin
-    git pull origin main --allow-unrelated-histories
+**Do not create the project directory yourself before cloning.** Git will create it.
 
-3.  Restore the R environment (packages, etc)
-After the project opens, R may recognize renv automatically. In the Rstudio Console window (lower left) Run:
+Avoid putting working Git repositories inside Google Drive, OneDrive, Dropbox, or another synchronized directory. Git is already responsible for synchronizing and versioning the project files, and having a second synchronization system operating on the same files can cause problems.
+
+### Option 2: Clone using command-line Git
+
+Open Git Bash or the RStudio Terminal.
+
+First, navigate to the **parent directory** where you want the repository to be stored:
+
+```bash
+cd C:/Users/StudentName/Documents/GitHub
+```
+
+Then clone the repository:
+
+```bash
+git clone https://github.com/Biggs-Watershed-Science-Lab/Tijuana_estuary_Q_outlet_2026_03.git
+```
+
+Git automatically:
+
+- creates the project directory,
+- downloads the project files,
+- downloads the Git history,
+- creates the local Git repository, and
+- connects it to the GitHub repository as `origin`.
+
+Therefore, **do not run `git init` or `git remote add origin` when cloning an existing repository.**
+
+Then enter the newly created directory:
+
+```bash
+cd Tijuana_estuary_Q_outlet_2026_03
+```
+
+If the repository contains an `.Rproj` file, open that file in RStudio.
+
+## 3. Restore the R environment
+
+After opening the project, restore the R packages recorded in `renv.lock`.
+
+In the RStudio Console, run:
+
+```r
 renv::restore()
+```
 
-This installs the package versions recorded in renv.lock.
+This installs the package versions recorded in `renv.lock`.
 
-If renv itself is unavailable:
+If `renv` itself is not available, first run:
+
+```r
 install.packages("renv")
 renv::restore()
+```
 
-4. Confirm the project connection
+## 4. Confirm the GitHub connection
 
-In the RStudio Terminal:
+In the RStudio Terminal or Git Bash, run:
 
+```bash
 git remote -v
+```
 
-It should show the repository for both fetch and push:
+You should see something similar to:
 
-origin  https://github.com/Biggs-Watershed-Science-Lab/Tijuana_estuary_Q_outlet.git (fetch)
-origin  https://github.com/Biggs-Watershed-Science-Lab/Tijuana_estuary_Q_outlet.git (push)
+```text
+origin  https://github.com/Biggs-Watershed-Science-Lab/Tijuana_estuary_Q_outlet_2026_03.git (fetch)
+origin  https://github.com/Biggs-Watershed-Science-Lab/Tijuana_estuary_Q_outlet_2026_03.git (push)
+```
 
-You do not need to run git remote add origin; cloning configures it automatically.
+You do **not** need to run `git remote add origin`. Cloning configures this automatically.
 
+## 5. Test that the project is reproducible
+
+Before beginning new work, verify that the existing analysis runs on your computer.
+
+A reproducible project should not depend on paths specific to the original author's computer, such as:
+
+```r
+read.csv("C:/Users/OriginalStudent/Documents/data/mydata.csv")
+```
+
+Instead, files within the repository should be referenced relative to the project root:
+
+```r
+read.csv("data/raw/mydata.csv")
+```
+
+After cloning the repository and running:
+
+```r
+renv::restore()
+```
+
+you should be able to restart R and run the analysis from beginning to end without manually recreating objects, changing working directories, or changing file paths.
+
+---
+
+# EVERYDAY WORKFLOW
+
+Once the project has been set up, the normal Git workflow is:
+
+1. **Pull** changes made by other collaborators.
+2. Edit and save your files.
+3. **Add** the files you want included in the next commit.
+4. **Commit** the changes.
+5. **Push** the commits to GitHub.
+
+Using command-line Git:
+
+```bash
+git pull
+git status
+git add .
+git commit -m "Describe the changes"
+git push
+```
+
+Remember:
+
+**edit → save → add → commit → push**
+
+Saving changes a file on your computer. Committing records those changes in your local Git repository. Pushing sends those commits to GitHub.
