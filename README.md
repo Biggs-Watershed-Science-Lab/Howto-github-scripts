@@ -166,6 +166,8 @@ This creates an `.Rproj` file in the project directory.
 
 From now on, open the project using the `.Rproj` file rather than opening individual R scripts directly. This establishes the project folder as the root directory for your R project.
 
+Note: You can create the .Rproj file at any time, even if you have already added scripts, data, or other files to the project folder. Creating the .Rproj file will not modify those existing files.
+
 ## 2. Use relative file paths
 
 **Do not use absolute paths in your R scripts.**
