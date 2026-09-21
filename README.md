@@ -11,7 +11,7 @@ Which instructions you use depend on what you are doing.
 
 # CREATE A NEW GITHUB REPOSITORY
 
-## 1. Create the project folder on yor C drive
+## 1. Create the project folder on your C drive
 
 Create a new folder on your local `C:` drive. For example:
 
