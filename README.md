@@ -112,6 +112,34 @@ first push, you can normally use simply:
 ```bash
 git push
 ```
+
+### Option B: Connect using RStudio
+
+You can also use RStudio's Git interface instead of Git Bash.
+
+First, open the `.Rproj` file for your project in RStudio.
+
+If the **Git** tab does not appear in the upper-right panel, select:
+
+**Tools > Project Options > Git/SVN**
+
+and select **Git** as the version control system. You may need to restart RStudio.
+
+#### Make the first commit
+
+Open the **Git** tab in the upper-right panel.
+
+1. Select the files you want to include in the first commit by checking the **Staged** boxes.
+2. Click **Commit**.
+3. Enter a commit message such as:
+
+```text
+Initial commit
+```
+
+4. Click **Commit**.
+
+
 ___________________________________________________________________________
 
 # CREATE A REPLICABLE R PROJECT
