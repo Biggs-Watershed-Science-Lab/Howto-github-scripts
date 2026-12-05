@@ -204,7 +204,7 @@ mynewrepo/
 └── renv.lock
 ```
 
-A script can access these files using paths such as:
+If you initate your R session by clicking on the Rproj file, then a script can access these files using paths such as:
 
 ```r
 read.csv("data/raw/mydata.csv")
@@ -212,6 +212,17 @@ source("R/myfunctions.R")
 ```
 
 These paths will continue to work when the repository is cloned onto another computer.
+
+Alternatively, you can use the "here" package to establish that the root directory is the directory containing the Rproject.
+So you would use 
+
+```r
+read.csv(here('data','raw','mydata.csv')
+source(here'R','myfunctions.R')
+```
+This has the advantate that it won't accidentaly have the root directory as e.g. the R directory or other random directory.
+
+When using Quarto or Rmarkdown document, the home document .qtr should also be in the same directory as the .Rproj file.
 
 ## 3. Create a reproducible R environment with `renv`
 
